@@ -1,0 +1,6 @@
+[Unit]
+Description=PC ausschalten, wenn ihn niemand mehr braucht
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/standpc-autopower/standpc.py pruefen

@@ -1,0 +1,9 @@
+[Unit]
+Description=Alle 5 Minuten prüfen, ob der PC ausgeschaltet werden kann
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=false
+
+[Install]
+WantedBy=timers.target

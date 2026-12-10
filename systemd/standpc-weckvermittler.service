@@ -1,0 +1,12 @@
+[Unit]
+Description=Weck-Vermittler: weckt den PC, wenn ein Client Ollama braucht
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/standpc-autopower/weckvermittler.py
+Restart=always
+RestartSec=5
+MemoryMax=100M
+
+[Install]
+WantedBy=default.target

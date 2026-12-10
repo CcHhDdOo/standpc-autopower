@@ -1,0 +1,28 @@
+# Nach ~/.config/standpc/standpc.conf kopieren und anpassen.
+# Jeder Wert kann auch als Umgebungsvariable STANDPC_<NAME> gesetzt werden.
+
+# Der PC, der geweckt und wieder ausgeschaltet wird
+IP=192.168.1.50
+MAC=aa:bb:cc:dd:ee:ff
+BROADCAST=192.168.1.255
+# Host-Eintrag in ~/.ssh/config (Schlüssel-Anmeldung, ohne Passwort)
+SSH_HOST=gpu-pc
+
+# Optional: Whisper-Dienst mit /ping-Antwort {"geladen": true|false}
+#WHISPER_URL=http://localhost:9300/ping
+#WHISPER_DIENST=whisper-dienst
+
+# Systemdienste auf dem PC, während derer er anbleibt (mit Leerzeichen getrennt)
+#SYSTEMDIENSTE=apt-daily.service apt-daily-upgrade.service unattended-upgrades.service mein-backup.service
+
+# Schwellen (Standardwerte)
+#LEERLAUF_BENUTZER_MIN=20
+#LEERLAUF_DIENSTE_MIN=15
+#MIN_LAUFZEIT_MIN=20
+#MAX_CPU_PROZENT=15
+#MAX_PLATTEN_MB_S=2.0
+#MAX_NETZ_MB_S=1.0
+
+# Weck-Vermittler für Ollama
+#OLLAMA_PORT=11434
+#VERMITTLER_PORT=11435
