@@ -1,0 +1,12 @@
+[Unit]
+Description=Weck-Vermittler: weckt den PC, wenn eine Web-App darauf aufgerufen wird (z. B. Paperless)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/standpc-autopower/webvermittler.py
+Restart=always
+RestartSec=5
+MemoryMax=100M
+
+[Install]
+WantedBy=default.target

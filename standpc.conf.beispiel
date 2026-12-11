@@ -26,3 +26,8 @@ SSH_HOST=gpu-pc
 # Weck-Vermittler für Ollama
 #OLLAMA_PORT=11434
 #VERMITTLER_PORT=11435
+
+# Weck-Vermittler für eine Web-App auf dem PC (z. B. Paperless-ngx), install.sh --web
+#WEB_NAME=paperless
+#WEB_ZIEL_PORT=8000
+#WEB_PORT=8010

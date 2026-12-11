@@ -38,6 +38,17 @@ Point Open WebUI (or any Ollama client) at `http://<server>:11435`:
 - PC off and a real request (chat, generate) arrives → the PC is woken, the request waits (1–2 min) and is then answered.
 - Read-only requests (model list, version) do **not** wake it: they are answered from a cache, so merely opening Open WebUI keeps the PC asleep.
 
+### Wake proxy for a web app, e.g. Paperless-ngx (optional)
+
+`webvermittler.py` listens on `WEB_PORT` (default 8010) and forwards to `WEB_ZIEL_PORT` on the PC
+(default 8000), including uploads and websockets. Install with `./install.sh --web`.
+
+- PC on → everything is passed through.
+- PC off → it is woken in the background; the browser gets a waiting page that reloads every 10 s until the app answers.
+- While the app is in use, a registration named `WEB_NAME` (30 min, renewed on use) keeps the PC on.
+
+For Paperless-ngx set `PAPERLESS_URL=http://<server>:8010` so logins work through the proxy.
+
 ## Setup
 
 On the server (Linux with systemd user services, Python 3, no extra packages):
@@ -75,7 +86,8 @@ Ein kleiner Heimserver weckt den großen PC mit Grafikkarte per Wake-on-LAN, wen
 (`standpc an GRUND`), und schaltet ihn per SSH wieder aus, wenn er unbenutzt ist (keine Anmeldung,
 20 min keine Tastatur/Maus, 15 min nichts auf der GPU, keine Updates/Backups, geringe Last).
 Ausgeschaltet wird nur, was die Automatik eingeschaltet hat. Der Weck-Vermittler macht das Gleiche
-automatisch für Open WebUI/Ollama. Einstellungen: `~/.config/standpc/standpc.conf`.
+automatisch für Open WebUI/Ollama. `webvermittler.py` tut das für eine Web-App wie Paperless-ngx
+(Warteseite, solange der PC hochfährt; `./install.sh --web`). Einstellungen: `~/.config/standpc/standpc.conf`.
 
 ## License
 

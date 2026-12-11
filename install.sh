@@ -9,5 +9,8 @@ ln -sf "$(pwd)/standpc.py" ~/.local/bin/standpc
 cp systemd/* ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now standpc-pruefen.timer
-[ "${1:-}" = "--ollama" ] && systemctl --user enable --now standpc-weckvermittler.service
+for a in "$@"; do
+  [ "$a" = "--ollama" ] && systemctl --user enable --now standpc-weckvermittler.service
+  [ "$a" = "--web" ] && systemctl --user enable --now standpc-webvermittler.service
+done
 echo "Installiert. Test: standpc status"
